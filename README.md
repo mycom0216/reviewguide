@@ -19,7 +19,7 @@ python -I -m unittest discover -s tests
 data/guides/        가상 규정 6개 (pr-size, naming, error-handling, testing, security, review-tone)
 src/reviewguide/    chunker · bm25 · rag · diffcheck · evaluate · cli · server
 eval/golden.json    골든셋 (답변 12 + 기권 4)
-docs/               요구사항 분석서·명세서, 개발일정표, 포트폴리오, 순서도
+docs/               요구사항 분석서·명세서, 개발일정표, 포트폴리오, 순서도, 데이터 정의서
 ```
 
 ## diff 규칙
