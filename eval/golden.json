@@ -1,0 +1,18 @@
+[
+  {"question": "PR은 몇 줄 이하가 좋나요?", "expect_doc": "pr-size"},
+  {"question": "PR이 800줄을 넘으면 어떻게 하나요?", "expect_doc": "pr-size"},
+  {"question": "리뷰어는 얼마 안에 첫 응답을 해야 하나요?", "expect_doc": "pr-size"},
+  {"question": "불리언 변수 이름은 어떻게 짓나요?", "expect_doc": "naming"},
+  {"question": "빈 except 블록을 써도 되나요?", "expect_doc": "error-handling"},
+  {"question": "외부 호출 재시도는 몇 번까지 하나요?", "expect_doc": "error-handling"},
+  {"question": "커버리지 하한은 몇 퍼센트인가요?", "expect_doc": "testing"},
+  {"question": "버그를 고칠 때 테스트는 언제 작성하나요?", "expect_doc": "testing"},
+  {"question": "SQL을 문자열로 이어 붙여도 되나요?", "expect_doc": "security"},
+  {"question": "보안 이슈는 어디에 보고하나요?", "expect_doc": "security"},
+  {"question": "반드시 고쳐야 하는 코멘트에는 어떤 접두사를 쓰나요?", "expect_doc": "review-tone"},
+  {"question": "의견이 갈려 코멘트가 길어지면 어떻게 하나요?", "expect_doc": "review-tone"},
+  {"question": "점심 메뉴 추천해줘", "expect_doc": null},
+  {"question": "쿠버네티스 배포 전략은 무엇인가요?", "expect_doc": null},
+  {"question": "연차 신청은 어떻게 하나요?", "expect_doc": null},
+  {"question": "GraphQL 스키마 설계 규칙을 알려줘", "expect_doc": null}
+]

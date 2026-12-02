@@ -1,0 +1,12 @@
+[project]
+name = "reviewguide"
+version = "0.1.0"
+description = "ReviewGuide - 팀 코드리뷰 가이드 RAG (근거 인용 + 기권 + diff 체크리스트)"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+reviewguide = "reviewguide.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
