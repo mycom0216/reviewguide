@@ -8,5 +8,14 @@ dependencies = []
 [project.scripts]
 reviewguide = "reviewguide.cli:main"
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools]
+packages = ["reviewguide", "reviewguide._docs", "reviewguide._eval"]
+
+[tool.setuptools.package-dir]
+"reviewguide" = "src/reviewguide"
+"reviewguide._docs" = "data/guides"
+"reviewguide._eval" = "eval"
+
+[tool.setuptools.package-data]
+"reviewguide._docs" = ["*.md"]
+"reviewguide._eval" = ["*.json"]

@@ -14,6 +14,8 @@ python -m reviewguide serve                  # http://127.0.0.1:8000
 python -I -m unittest discover -s tests
 ```
 
+설치 후에는 `python -m pip install .`을 실행하고, 다른 디렉터리에서도 `reviewguide eval`로 내장 예제의 평가를 실행할 수 있습니다.
+
 ## 구조
 ```
 data/guides/        가상 규정 6개 (pr-size, naming, error-handling, testing, security, review-tone)
