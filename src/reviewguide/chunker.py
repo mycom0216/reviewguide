@@ -23,6 +23,7 @@ def split_markdown(doc: str, text: str) -> list[Chunk]:
             chunks.append(Chunk(f"{doc}#{heading}", doc, heading, body, title))
 
     for line in text.splitlines():
+        # 새 섹션의 제목을 저장하기 전에 이전 버퍼를 비운다. 그래야 바로 앞 섹션 본문이 새 제목의 인용으로 잘못 연결되지 않는다.
         if line.startswith("## "):
             flush()
             heading, buf[:] = line[3:].strip(), []

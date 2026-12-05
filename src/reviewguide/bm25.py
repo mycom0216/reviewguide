@@ -41,6 +41,7 @@ class BM25:
         d = self.df.get(term, 0)
         return math.log(1 + (self.n - d + 0.5) / (d + 0.5))
 
+    # 질문의 같은 토큰은 한 번만 계산한다. 각 문서의 반복은 점수를 높이지만 BM25 분모가 증가 폭을 줄여 단어 반복만으로 순위가 과도하게 높아지는 것을 막는다.
     def score(self, q_tokens: list[str], i: int) -> float:
         s, tf, dl = 0.0, self.tf[i], self.len[i]
         for t in set(q_tokens):

@@ -48,6 +48,7 @@ def parse_diff(diff: str) -> dict:
             m = re.search(r"\+(\d+)", raw)
             new_ln = int(m.group(1)) if m else 0
         elif cur is not None:
+            # 새 파일에 실제로 남는 추가·문맥 줄만 새 파일의 줄 번호를 전진시킨다. 삭제 줄은 규모 집계에만 포함한다.
             if raw.startswith("+"):
                 files[cur]["added"].append((new_ln, raw[1:]))
                 new_ln += 1
@@ -61,6 +62,7 @@ def parse_diff(diff: str) -> dict:
 def check_diff(diff: str) -> list[Finding]:
     files = parse_diff(diff)
     out: list[Finding] = []
+    # 여러 파일 변경을 합산하되 자동 생성물과 잠금 파일은 리뷰 규모 기준에서 제외한다. 개별 규칙은 추가된 줄만 검사한다.
     changed = sum(len(f["added"]) + f["removed"]
                   for p, f in files.items() if not _LOCK_OR_GEN.search(p))
     if changed > BLOCK_LINES:

@@ -55,6 +55,7 @@ class ReviewGuide:
         if not hits:
             return Answer(question, True, ABSTAIN_MSG, 0.0)
         q = tokenize(question)
+        # 검색 점수로 후보의 순서를 정한 뒤 최상위 후보의 질의 포괄도를 따로 판정한다. 이 두 단계가 있어 일부 단어만 맞는 문서를 근거처럼 내보내지 않는다.
         cov = self._coverage(q, hits[0][0])
         if cov < self.min_coverage:
             return Answer(question, True, ABSTAIN_MSG, round(cov, 3))
@@ -69,6 +70,7 @@ class ReviewGuide:
             cand = [(len(qs & set(tokenize(l))), n, l.strip())
                     for n, l in enumerate(c.text.splitlines()) if l.strip()]
             top = sorted(cand, key=lambda x: (-x[0], x[1]))[:3]
+            # 선택할 때는 질의와 겹치는 단어 수를 사용하지만, 출력 전에는 원문 줄 순서를 되살려 문맥이 덜 끊기게 한다.
             picked = [l for ov, _, l in sorted(top, key=lambda x: x[1]) if ov > 0]
             if picked:
                 parts.append(f"[{c.id}]\n" + "\n".join(picked))
