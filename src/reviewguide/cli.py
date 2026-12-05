@@ -29,6 +29,7 @@ def main(argv: list[str] | None = None) -> int:
         print(r.text)
         print("\n(기권)" if r.abstained else "\n근거: " + ", ".join(x.chunk_id for x in r.citations))
     elif args.cmd == "checkdiff":
+        # 파일과 표준입력은 모두 unified diff 텍스트로 합류한다. 차단 항목만 종료 코드 1로 전달해서 일반 주의와 CI 차단의 의미를 구분한다.
         text = sys.stdin.read() if args.file == "-" else open(args.file, encoding="utf-8").read()
         findings = check_diff(text)
         if not findings:

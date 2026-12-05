@@ -56,4 +56,5 @@ def make_handler(mate: ReviewGuide):
 
 def serve(mate: ReviewGuide, port: int = 8000) -> None:
     print(f"ReviewGuide on http://127.0.0.1:{port}")
+    # 로컬 브라우저를 위한 실행 모드다. 모든 인터페이스에 공개하지 않으며 배포 서버의 인증이나 TLS를 구현한 것은 아니다.
     HTTPServer(("127.0.0.1", port), make_handler(mate)).serve_forever()
