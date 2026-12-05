@@ -97,6 +97,7 @@ class TestDiff(unittest.TestCase):
         d = "--- a/a.py\n+++ b/a.py\n@@ -0,0 +1,1 @@\n+# TODO #123 later\n"
         self.assertNotIn("DC002", {f.rule for f in check_diff(d)})
 
+    # 규칙이 검출되어도 안내 문서의 절 번호가 바뀌면 사용자가 근거를 찾지 못한다. 모든 규칙 링크가 실제 청크에 연결되는지 본다.
     def test_every_finding_links_to_existing_guide_section(self):
         mate = ReviewGuide.from_dir()
         for f in check_diff(DIFF_SRC) + check_diff(big_diff(900)):
