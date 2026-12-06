@@ -36,6 +36,8 @@ class BM25:
             df.update(c.keys())
         self.df = df
 
+    # 여러 문서에서 흔히 등장하는 단어와 일부 문서에만 나오는 단어를 같은 근거로 보지 않습니다.
+    # IDF는 드문 검색어를 더 구별력 있게 반영하는 값입니다. 이 점수는 검색 순위이지 코드 검토 결과가 맞을 확률이 아닙니다.
     def idf(self, term: str) -> float:
         # 인덱스에 없는 용어는 df=0 -> 가장 희귀한 용어로 취급
         d = self.df.get(term, 0)
